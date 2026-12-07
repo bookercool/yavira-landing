@@ -273,7 +273,7 @@ body{margin:0}
 <h2 style="margin: 0; flex: 1 1 300px; font-family: 'Literata', Georgia, serif; font-weight: 500; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.15; letter-spacing: -0.015em">Что такое Свод</h2>
 <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 18px; font-size: 18px; line-height: 1.6; color: var(--text-2)">
 <p style="margin: 0">Явира — управленческая аналитика из 1С для собственника малого и среднего бизнеса. Кабинет называется <strong style="color: var(--text)">Свод</strong>: маржа по клиентам и продуктам, деньги и прогноз денег, дебиторка и кредиторка по возрасту, запасы, P&amp;L месяц к месяцу, точка безубыточности и находки.</p>
-<p style="margin: 0">Два свойства, которых нет у других: <strong style="color: var(--text)">каждая цифра сверена с бухгалтерией 1С до копейки</strong> — и это видно в кабинете; и <strong style="color: var(--text)">имена контрагентов и номенклатуры не покидают вашу 1С</strong> — они превращаются в метки ещё внутри неё, а открывает их только собственник своей парольной фразой в своём браузере.</p>
+<p style="margin: 0">Два свойства, которых нет у других: <strong style="color: var(--text)">каждая цифра сверена с бухгалтерией 1С до копейки</strong> — и это видно в кабинете; и <strong style="color: var(--text)">имена контрагентов и номенклатуры не покидают вашу 1С</strong> — они превращаются в метки ещё внутри неё. Обратно в имена — только в браузере, парольной фразой, которую задаёт собственник; кому её сообщить, решает он.</p>
 </div>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 20px">
@@ -345,7 +345,7 @@ body{margin:0}
 <div style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 12px">
 <span style="font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber-text)">Состояние на дату</span>
 <h3 style="margin: 0; font-family: 'Literata', Georgia, serif; font-weight: 600; font-size: clamp(28px, 2.6vw, 34px); line-height: 1.15">Кто держит ваши деньги</h3>
-<p style="margin: 0; font-size: 17px; line-height: 1.6; color: var(--text-2)">Топ должников, дебиторка нетто — долг минус авансы этого же контрагента. Имена видит только собственник.</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: var(--text-2)">Топ должников, дебиторка нетто — долг минус авансы этого же контрагента. Имена видны только в браузере — по парольной фразе собственника.</p>
 </div>
 <figure style="flex: 999 1 560px; min-width: 0; margin: 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); background: #ffffff">
 <img src="img/light_04_debt-card.jpg" width="1100" height="364" loading="lazy" alt="Таблица «Топ должников (дебиторка, нетто)»: пять контрагентов с суммой долга" style="display: block; width: 100%; height: auto">
@@ -444,7 +444,7 @@ body{margin:0}
 <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 44px">
 <div style="max-width: 800px; display: flex; flex-direction: column; gap: 14px">
 <h2 style="margin: 0; font-family: 'Literata', Georgia, serif; font-weight: 500; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.15; letter-spacing: -0.015em">Приватность: что видите вы и что видим мы</h2>
-<p style="margin: 0; font-size: 18px; line-height: 1.6; color: var(--text-2)">Имена контрагентов и номенклатуры заменяются метками <strong style="color: var(--text)">внутри вашей 1С</strong> — до того, как данные её покинут. К нам приходят метки и суммы.</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: var(--text-2)">Имена контрагентов и номенклатуры заменяются метками <strong style="color: var(--text)">внутри вашей 1С</strong> — до того, как данные её покинут. К нам приходят только метки и суммы — имён мы не видим.</p>
 </div>
 
 <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: stretch">
@@ -466,7 +466,7 @@ body{margin:0}
 <div class="num" style="display: flex; justify-content: space-between; padding: 10px 16px; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-3); border-bottom: 1px solid var(--line)"><span>Контрагент</span><span>Долг (нетто)</span></div>
 <div style="display: flex; justify-content: space-between; gap: 16px; padding: 14px 16px; font-size: 17px"><span class="num" style="color: var(--text-2)">t_7kq2…</span><span class="num">68 068</span></div>
 </div>
-<p style="margin: 0; font-size: 14px; line-height: 1.5; color: var(--text-3)"><strong style="color: var(--text-2); font-weight: 600">Здесь имя остаётся скрытым.</strong> Метка вместо имени — на всех тарифах, включая пробный.</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: var(--text-3)"><strong style="color: var(--text-2); font-weight: 600">Мы видим только метку.</strong> Вы — имя, на любом тарифе, включая пробный.</p>
 </div>
 </div>
 
@@ -476,8 +476,8 @@ body{margin:0}
 <p style="margin: 0; font-size: 16px; line-height: 1.55; color: var(--text-2)">Словарь «метка → имя» хранится у нас только зашифрованным; открывает его ваша парольная фраза в вашем браузере. Мы фразу не знаем и прочитать словарь не можем.</p>
 </div>
 <div style="display: flex; flex-direction: column; gap: 8px">
-<h3 style="margin: 0; font-size: 17px; font-weight: 600">Метки на всех тарифах</h3>
-<p style="margin: 0; font-size: 16px; line-height: 1.55; color: var(--text-2)">Включая пробный.</p>
+<h3 style="margin: 0; font-size: 17px; font-weight: 600">Вы видите имена, мы — нет</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: var(--text-2)">На любом тарифе, включая пробный. Без парольной фразы в кабинете видны все цифры, а вместо имён — метки; кому сообщить фразу, решает собственник.</p>
 </div>
 <div style="display: flex; flex-direction: column; gap: 8px">
 <h3 style="margin: 0; font-size: 17px; font-weight: 600">Учёт — только чтение</h3>

@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Безопасно ли подключать 1С к облачному сервису: что уходит, что остаётся у вас · Явира</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Что именно уходит из вашей 1С в сервис управленческой отчётности, что остаётся у вас, что программа делает в базе и кто может увидеть данные. Честно, по пунктам.">
+<link rel="canonical" href="https://yavira.by/bezopasno-li-podklyuchat-1s/">
+<meta property="og:title" content="Безопасно ли подключать 1С к облачному сервису: что уходит, что остаётся у вас · Явира">
+<meta property="og:description" content="Что именно уходит из вашей 1С в сервис управленческой отчётности, что остаётся у вас, что программа делает в базе и кто может увидеть данные. Честно, по пунктам.">
+<meta property="og:url" content="https://yavira.by/bezopasno-li-podklyuchat-1s/">
+<meta property="og:image" content="https://yavira.by/img/og_cover.jpg">
+<link rel="icon" href="https://yavira.by/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&amp;family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&amp;display=swap">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Видит ли сервис названия моих клиентов?", "acceptedAnswer": {"@type": "Answer", "text": "В Явире — нет. Названия заменяются метками внутри вашей 1С, ключа от меток у Явиры нет; имена видны в кабинете после ввода парольной фразы."}}, {"@type": "Question", "name": "Меняет ли программа что-то в учёте 1С?", "acceptedAnswer": {"@type": "Answer", "text": "Нет, учёт она только читает. В базу записывает себя, служебного пользователя и свои служебные данные в собственных таблицах."}}, {"@type": "Question", "name": "Видят ли работники Явиры мои данные?", "acceptedAnswer": {"@type": "Answer", "text": "Только по вашей просьбе и только суммы и метки: названий и ключа от меток у Явиры нет. Исключение — удалённая помощь, когда работник видит ваш экран."}}, {"@type": "Question", "name": "Где хранятся данные?", "acceptedAnswer": {"@type": "Answer", "text": "На серверах Явиры в Беларуси; резервные копии хранятся не дольше 6 месяцев."}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Явира", "item": "https://yavira.by/"}, {"@type": "ListItem", "position": 2, "name": "Вопросы собственника"}]}]</script>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0}
+.yv{--bg:#f7f8f5;--surface:#fff;--surface-2:#eef1ec;--field:#e2efeb;--frame:#1b2420;--text:#1b2420;--text-2:#4c5852;--text-3:#66716c;--brand:#0e6e60;--brand-strong:#0a5449;--on-brand:#fff;--band:#0e6e60;--band-ink:#fff;--band-ink-2:#cfe7e0;
+  --m:clamp(16px,4vw,40px);--wide:1160px;--read:700px;
+  font-family:'Golos Text',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;min-height:100vh}
+@media (prefers-color-scheme:dark){.yv{--bg:#0f1916;--surface:#15211d;--surface-2:#1c2a25;--field:#132a24;--frame:#26352f;--text:#e4ece8;--text-2:#b3c3bc;--text-3:#93a69e;--brand:#38bb9c;--brand-strong:#62d2b7;--on-brand:#072620;--band:#38bb9c;--band-ink:#072620;--band-ink-2:#0d3b31}}
+.yv a{color:var(--brand);text-underline-offset:3px;transition:color .15s}
+.yv a:hover{color:var(--brand-strong)}
+.yv :focus-visible{outline:2px solid var(--brand);outline-offset:3px;border-radius:4px}
+.wrap{max-width:calc(var(--wide) + 2*var(--m));margin:0 auto;padding:0 var(--m)}
+
+/* шапка — как на лендинге */
+header{position:sticky;top:0;z-index:10;background:var(--bg)}
+.bar{max-width:calc(var(--wide) + 2*var(--m));margin:0 auto;padding:14px var(--m);display:flex;align-items:center;gap:24px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text)!important}
+.logo img{width:32px;height:32px;border-radius:8px;display:block}
+.logo span{font-family:'Literata',Georgia,serif;font-size:21px;font-weight:500;letter-spacing:-.01em}
+.nav{display:flex;gap:22px;font-size:15px;margin-left:12px}
+.nav a{color:var(--text-2);text-decoration:none}
+.right{margin-left:auto;display:flex;gap:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font-size:16px;font-weight:600;text-decoration:none;transition:background-color .15s,color .15s,transform .15s}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--brand);color:var(--on-brand)!important}
+.btn-primary:hover{background:var(--brand-strong)}
+.btn-ghost{background:var(--surface-2);color:var(--text)!important;font-weight:500}
+.btn-ghost:hover{background:var(--field);color:var(--brand)!important}
+.btn-sm{min-height:40px;padding:0 16px;font-size:15px}
+@media (max-width:880px){.nav{display:none}}
+
+/* первый экран: цветное поле, заголовок, кадр Свода, заходящий на фон страницы */
+.hero{position:relative;isolation:isolate;padding:56px 0 0}
+.hero::before{content:"";position:absolute;inset:0 0 38% 0;background:var(--field);z-index:-1}
+.hero:not(:has(.hero-shot)){display:flow-root} .hero:not(:has(.hero-shot))::before{inset:0}
+.crumbs{font-size:15px;color:var(--text-2);margin:0 0 22px}
+.crumbs a{color:var(--text-2);text-decoration:none} .crumbs a:hover{color:var(--brand)}
+h1{font-family:'Literata',Georgia,serif;font-weight:500;font-size:clamp(32px,4.4vw,58px);line-height:1.06;letter-spacing:-.025em;margin:0;max-width:1040px;text-wrap:balance}
+.lead{font-size:clamp(18px,1.6vw,21px);line-height:1.55;color:var(--text);max-width:42em;margin:28px 0 0}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin:32px 0 48px}
+
+/* кадры */
+.shot{margin:0}
+.frame{background:var(--frame);padding:clamp(6px,.9vw,12px);border-radius:clamp(12px,1.4vw,20px)}
+.frame img{display:block;width:100%;height:auto;border-radius:clamp(7px,.8vw,11px)}
+figcaption{font-size:15px;line-height:1.5;color:var(--text-2);margin-top:14px;max-width:var(--read)}
+article .shot{width:min(1040px,calc(100vw - 2*var(--m)));position:relative;left:50%;transform:translateX(-50%);margin:48px 0 56px}
+article .shot figcaption{margin-left:max(0px,calc((100% - var(--read))/2))}
+@media (max-width:700px){.frame{overflow-x:auto;-webkit-overflow-scrolling:touch}.frame img{width:760px;max-width:none}.shot figcaption::after{content:" Кадр листается вбок."}}
+
+/* один кадр — два взгляда: собственник с фразой и мы с метками */
+.duo-tabs{display:none;gap:4px;padding:4px;background:var(--surface);border-radius:999px;width:max-content;max-width:100%;margin:0 0 16px}
+.duo-js .duo-tabs{display:flex}
+.duo-tabs button{font:inherit;font-size:15px;font-weight:600;border:0;cursor:pointer;padding:10px 18px;border-radius:999px;background:transparent;color:var(--text-2);transition:background-color .2s,color .2s}
+.duo-tabs button:hover{color:var(--text)}
+.duo-tabs button[aria-pressed="true"]{background:var(--brand);color:var(--on-brand)}
+.duo-stack{display:grid;gap:12px}
+.duo-js .duo-stack{gap:0}
+.duo-js .duo-stack img{grid-area:1/1;transition:opacity .45s ease}
+.duo-js .duo[data-show="a"] img.vb,.duo-js .duo[data-show="b"] img.va{opacity:0}
+.duo-js .duo[data-show="a"] figcaption .vb,.duo-js .duo[data-show="b"] figcaption .va{display:none}
+@media (max-width:620px){.duo-tabs button{padding:9px 12px;font-size:14px}}
+
+/* текст статьи */
+article{max-width:calc(var(--read) + 2*var(--m));margin:0 auto;padding:40px var(--m) 24px}
+article section{margin:0 0 72px}
+article section:first-child{margin-top:24px}
+h2{font-family:'Literata',Georgia,serif;font-weight:500;font-size:clamp(26px,3vw,36px);line-height:1.15;letter-spacing:-.015em;margin:0 0 18px;text-wrap:balance}
+article p,article li{font-size:18px;line-height:1.65;color:var(--text)}
+article p{margin:0 0 16px}
+article ul:not(.facts),article ol:not(.facts){padding-left:22px} article li{margin:8px 0}
+strong{font-weight:600}
+
+/* «Плюсы / Минусы / Подходит» — строки с подписью слева, разделены тоном, не линиями */
+.facts{list-style:none;padding:0;margin:24px 0 8px;display:grid;gap:4px;counter-reset:f}
+.facts li{margin:0;display:grid;grid-template-columns:180px 1fr;gap:20px;background:var(--surface);padding:16px 20px;border-radius:4px}
+.facts li:first-child{border-radius:14px 14px 4px 4px} .facts li:last-child{border-radius:4px 4px 14px 14px}
+.facts .k{font-weight:600;color:var(--brand)}
+.facts.stack li{grid-template-columns:1fr;gap:4px}
+.facts.stack .k{color:var(--text);font-size:18px}
+ol.facts.stack li{grid-template-columns:44px 1fr;column-gap:16px;row-gap:4px}
+ol.facts li::before{counter-increment:f;content:counter(f);grid-row:span 2;font-family:'Literata',Georgia,serif;font-size:36px;line-height:1;color:var(--brand)}
+@media (max-width:620px){.facts li{grid-template-columns:1fr;gap:4px}}
+
+/* таблица сравнения */
+.tbl{overflow-x:auto;margin:24px 0}
+table{border-collapse:separate;border-spacing:0 4px;width:100%;font-size:16px}
+th,td{text-align:left;padding:14px 18px;vertical-align:top;line-height:1.5}
+th{font-weight:600;color:var(--text);padding-bottom:6px}
+td{background:var(--surface);color:var(--text-2)}
+td:first-child{border-radius:12px 0 0 12px;color:var(--text);font-weight:500}
+td:last-child{border-radius:0 12px 12px 0;color:var(--text);background:var(--field)}
+th:last-child{color:var(--brand)}
+
+/* призыв — поле цвета бренда во всю ширину */
+.band{background:var(--band);color:var(--band-ink);padding:clamp(56px,7vw,96px) 0}
+.band .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:32px 64px;align-items:end}
+.band h2{color:var(--band-ink);font-size:clamp(30px,3.6vw,46px);margin:0}
+.band p{font-size:18px;line-height:1.6;color:var(--band-ink);opacity:.9;margin:16px 0 0;max-width:34em}
+.band .actions{margin:0;justify-content:flex-start}
+.band .btn-primary{background:var(--band-ink);color:var(--band)!important}
+.band .btn-primary:hover{background:var(--band-ink-2);color:var(--band-ink)!important}
+.band .btn-ghost{background:transparent;color:var(--band-ink)!important;box-shadow:inset 0 0 0 2px currentColor}
+.band .btn-ghost:hover{background:var(--band-ink);color:var(--band)!important}
+@media (max-width:820px){.band .wrap{grid-template-columns:1fr}}
+
+/* вопросы и другие страницы */
+.after{padding:clamp(64px,8vw,112px) 0 clamp(56px,7vw,96px)}
+.after .wrap{display:grid;grid-template-columns:1.5fr 1fr;gap:48px 72px;align-items:start}
+@media (max-width:880px){.after .wrap{grid-template-columns:1fr}}
+details{background:var(--surface);border-radius:14px;margin:0 0 8px;transition:background-color .15s}
+details:hover{background:var(--surface-2)}
+summary{cursor:pointer;font-size:18px;font-weight:600;color:var(--text);list-style:none;padding:20px 56px 20px 22px;position:relative;line-height:1.4}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:22px;top:16px;font-size:26px;font-weight:400;color:var(--brand);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0;padding:0 22px 22px;font-size:18px;line-height:1.6;color:var(--text)}
+.more ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.more a{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:20px 22px;background:var(--field);border-radius:14px;text-decoration:none;color:var(--text)!important;font-family:'Literata',Georgia,serif;font-size:21px;line-height:1.3;transition:background-color .15s}
+.more a span{color:var(--brand);font-family:'Golos Text',sans-serif;transition:transform .15s}
+.more a:hover{background:var(--surface-2)} .more a:hover span{transform:translateX(4px)}
+
+footer{background:var(--surface-2);padding:40px 0}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:baseline;justify-content:space-between}
+.fname{font-family:'Literata',Georgia,serif;font-size:clamp(26px,3vw,36px);font-weight:500;letter-spacing:-.015em;color:var(--text)}
+.fname span{color:var(--brand)}
+footer p{margin:0;font-size:15px;color:var(--text-2)}
+footer a{color:var(--text-2)!important}
+
+@media (prefers-reduced-motion:no-preference){
+  .js .rv{opacity:0;transform:translateY(24px);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}
+  .js .rv.in{opacity:1;transform:none}
+  .js article .shot.rv{transform:translateX(-50%) translateY(24px)} .js article .shot.rv.in{transform:translateX(-50%)}
+  .hero h1,.hero .lead,.hero .actions,.hero-shot{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
+  .hero .lead{animation-delay:.07s} .hero .actions{animation-delay:.14s} .hero-shot{animation-delay:.22s}
+  @keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+}
+</style>
+</head>
+<body class="yv">
+<header><div class="bar">
+  <a class="logo" href="https://yavira.by/" aria-label="Явира · Свод — на главную"><img src="https://yavira.by/img/logo.png" alt="" width="32" height="32"><span>Явира <span style="color:var(--brand)">· Свод</span></span></a>
+  <nav class="nav" aria-label="Разделы">
+    <a href="https://yavira.by/#what">Что это</a><a href="https://yavira.by/#connect">Как подключиться</a><a href="https://yavira.by/#plans">Тарифы</a><a href="https://demo.yavira.by">Демо</a>
+  </nav>
+  <div class="right"><a class="btn btn-ghost btn-sm" href="https://arka.yavira.by">Войти</a></div>
+</div></header>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="crumbs"><a href="https://yavira.by/">Явира</a> · Вопросы собственника</p>
+    <h1>Безопасно ли подключать 1С к облачному сервису</h1>
+    <p class="lead">Подключить учёт к чужому сервису — значит доверить ему то, что обычно не выходит за пределы бухгалтерии: клиентов, цены, долги. Ниже по пунктам: что из вашей 1С уходит в Явиру, что остаётся у вас и что программа делает в базе.</p>
+    <div class="actions"><a class="btn btn-ghost" href="https://demo.yavira.by">Посмотреть демо — без регистрации</a><a class="btn btn-primary" href="https://arka.yavira.pro/signup?from=page-bezopasnost">Попробовать на своей 1С — 14 дней бесплатно</a></div>
+    
+  </div>
+</section>
+
+<main>
+  <article>
+<section><h2>Что уходит и что остаётся</h2>
+<ul class="facts"><li><b class="k">Уходят</b><span class="v">суммы, обороты и проводки — с метками вместо названий.</span></li><li><b class="k">Остаются в 1С</b><span class="v">названия контрагентов и товаров, фамилии сотрудников. Метками их заменяют ещё внутри вашей базы.</span></li><li><b class="k">Ключ от меток</b><span class="v">получается из парольной фразы собственника. У Явиры ключа нет, восстановить названия мы не можем.</span></li><li><b class="k">Кто видит имена</b><span class="v">вы и те, кому вы сообщите фразу. Без фразы в кабинете те же разделы и цифры, только вместо имён — метки.</span></li></ul></section>
+<section><h2>Имена — у вас, у нас — только метки</h2>
+<p>Один и тот же экран — в вашем кабинете после ввода фразы и в том виде, в каком он хранится у нас.</p>
+<figure class="shot duo" data-show="a"><div class="duo-tabs" role="group" aria-label="Где смотреть"><button type="button" data-v="a" aria-pressed="true">У вас — с именами</button><button type="button" data-v="b" aria-pressed="false">У нас — только метки</button></div><div class="frame"><div class="duo-stack"><img class="va" src="/img/otv-dolzhniki-imena.webp" width="1568" height="530" alt="Должники в вашем кабинете после ввода парольной фразы — с названиями" loading="lazy" decoding="async"><img class="vb" src="/img/otv-dolzhniki.webp" width="1568" height="530" alt="Те же должники в том виде, в каком они хранятся у нас: вместо названий метки, суммы те же" loading="lazy" decoding="async"></div></div><figcaption><span class="va">Должники в вашем кабинете после ввода парольной фразы — с названиями.</span> <span class="vb">Те же должники в том виде, в каком они хранятся у нас: вместо названий метки, суммы те же.</span> Демо на синтетических данных.</figcaption></figure></section>
+<section><h2>Что программа делает в вашей 1С</h2>
+<ul class="facts"><li><b class="k">Ставится расширением</b><span class="v">без изменения вашей конфигурации (или, по выбору, объединением с конфигурацией).</span></li><li><b class="k">Учёт только читает</b><span class="v">документы и проводки не меняет.</span></li><li><b class="k">Что записывает в базу</b><span class="v">себя, служебного пользователя YaviraService и в своих таблицах — ключи, зашифрованный словарь меток и служебные отметки.</span></li><li><b class="k">Новые версии</b><span class="v">без согласия владельца базы поставить нельзя.</span></li></ul></section>
+<section><h2>Наши работники имён не видят</h2>
+<p>У нас нет ни названий, ни ключа от меток. Поэтому, даже когда работник Явиры по вашей просьбе разбирает сбой в кабинете, он видит то же, что хранится у нас: суммы и метки. Имён клиентов, товаров и сотрудников — нет. Каждое такое обращение записывается в журнал: кто, когда, что и зачем смотрел. Журнал выдаём по запросу.</p>
+<p>Единственный случай, когда работник может увидеть имена, — удалённая помощь на вашем компьютере: тогда он видит ваш экран (об этом ниже).</p></section>
+<section><h2>Где хранятся данные</h2>
+<ul class="facts"><li><b class="k">Хранятся</b><span class="v">на наших серверах в Беларуси. Резервные копии живут не дольше 6 месяцев.</span></li><li><b class="k">Соединение</b><span class="v">с кабинетом шифруется; для входа нужны пароль и одноразовый код.</span></li></ul></section>
+<section><h2>Удалённая помощь — честно</h2>
+<p>Если нужна помощь с установкой, подключаемся по вашей просьбе через программу удалённого доступа RustDesk. Сеанс начинаете вы и видите все наши действия. Во время сеанса мы, скорее всего, увидим то, что открыто на экране, в том числе названия и суммы. Парольную фразу вы вводите сами, без нас. Закончили настройку — отключаемся, постоянного доступа у нас нет.</p></section>
+<section><h2>Если перестанете пользоваться</h2>
+<p>Данные удаляются в сроки договора, а по вашему заявлению — в течение 10 рабочих дней. Из резервных копий — по мере их замены, не позднее 6 месяцев.</p></section>
+  </article>
+</main>
+
+<section class="band" aria-labelledby="band-h">
+  <div class="wrap">
+    <div>
+      <h2 id="band-h">Посмотрите на своих цифрах</h2>
+      <p>Демо открывается без регистрации. Пробный период — 14 дней на вашей базе, без звонка и заявки.</p>
+    </div>
+    <div class="actions"><a class="btn btn-ghost" href="https://demo.yavira.by">Посмотреть демо — без регистрации</a><a class="btn btn-primary" href="https://arka.yavira.pro/signup?from=page-bezopasnost">Попробовать на своей 1С — 14 дней бесплатно</a></div>
+  </div>
+</section>
+
+<section class="after">
+  <div class="wrap">
+    <div class="faq">
+      <h2>Коротко</h2>
+<details><summary>Видит ли сервис названия моих клиентов?</summary><p>В Явире — нет. Названия заменяются метками внутри вашей 1С, ключа от меток у Явиры нет; имена видны в кабинете после ввода парольной фразы.</p></details><details><summary>Меняет ли программа что-то в учёте 1С?</summary><p>Нет, учёт она только читает. В базу записывает себя, служебного пользователя и свои служебные данные в собственных таблицах.</p></details><details><summary>Видят ли работники Явиры мои данные?</summary><p>Только по вашей просьбе и только суммы и метки: названий и ключа от меток у Явиры нет. Исключение — удалённая помощь, когда работник видит ваш экран.</p></details><details><summary>Где хранятся данные?</summary><p>На серверах Явиры в Беларуси; резервные копии хранятся не дольше 6 месяцев.</p></details>
+    </div>
+    <aside class="more">
+      <h2>Ещё вопросы собственника</h2>
+      <ul><li><a href="/kak-videt-pribyl-iz-1s/">Как собственнику видеть прибыль, деньги и долги из 1С — без финдиректора<span aria-hidden="true">→</span></a></li><li><a href="/programma-upravlencheskogo-ucheta-1s/">Программа для управленческого учёта, если учёт уже ведётся в 1С<span aria-hidden="true">→</span></a></li><li><a href="/otchety-1s-ili-servis/">Отчёты в 1С или сервис управленческой отчётности: в чём разница<span aria-hidden="true">→</span></a></li><li><a href="/upravlencheskaya-otchetnost-1s-belarus/">Управленческая отчётность для белорусских конфигураций 1С — Хьюман Систем, МиСофт, СВЭЙ<span aria-hidden="true">→</span></a></li></ul>
+    </aside>
+  </div>
+</section>
+
+<footer><div class="wrap">
+  <div class="fname">Явира <span>· Свод</span></div>
+  <p>Управленческая аналитика из 1С для собственника · <a href="https://yavira.by/">yavira.by</a> · <a href="mailto:hello@yavira.by">hello@yavira.by</a></p>
+</div></footer>
+<script>
+document.documentElement.classList.add('duo-js');
+document.querySelectorAll('[data-show]').forEach(function(f){f.querySelectorAll('.duo-tabs button').forEach(function(b){b.addEventListener('click',function(){f.dataset.show=b.dataset.v;f.querySelectorAll('.duo-tabs button').forEach(function(x){x.setAttribute('aria-pressed',x===b)})})})});
+</script>
+<script>
+(function(){if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+document.documentElement.classList.add('js');
+var els=document.querySelectorAll('article h2,article p,article .facts li,article .tbl,article .shot,.band h2,.band p,.band .btn,.after h2,details,.more li');
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+els.forEach(function(el,i){el.classList.add('rv');var sib=el.parentNode?Array.prototype.indexOf.call(el.parentNode.children,el):0;el.style.transitionDelay=Math.min(sib,4)*70+'ms';io.observe(el)});
+setTimeout(function(){els.forEach(function(el){el.classList.add('in')})},4000);})();
+</script>
+</body>
+</html>

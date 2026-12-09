@@ -48,6 +48,7 @@ header{position:sticky;top:0;z-index:10;background:var(--bg)}
 /* первый экран: цветное поле, заголовок, кадр Свода, заходящий на фон страницы */
 .hero{position:relative;isolation:isolate;padding:56px 0 0}
 .hero::before{content:"";position:absolute;inset:0 0 38% 0;background:var(--field);z-index:-1}
+.hero:not(:has(.hero-shot)){display:flow-root} .hero:not(:has(.hero-shot))::before{inset:0}
 .crumbs{font-size:15px;color:var(--text-2);margin:0 0 22px}
 .crumbs a{color:var(--text-2);text-decoration:none} .crumbs a:hover{color:var(--brand)}
 h1{font-family:'Literata',Georgia,serif;font-weight:500;font-size:clamp(32px,4.4vw,58px);line-height:1.06;letter-spacing:-.025em;margin:0;max-width:1040px;text-wrap:balance}
@@ -207,7 +208,7 @@ footer a{color:var(--text-2)!important}
     </div>
     <aside class="more">
       <h2>Ещё вопросы собственника</h2>
-      <ul><li><a href="/programma-upravlencheskogo-ucheta-1s/">Программа для управленческого учёта, если учёт уже ведётся в 1С<span aria-hidden="true">→</span></a></li><li><a href="/otchety-1s-ili-servis/">Отчёты в 1С или сервис управленческой отчётности: в чём разница<span aria-hidden="true">→</span></a></li></ul>
+      <ul><li><a href="/programma-upravlencheskogo-ucheta-1s/">Программа для управленческого учёта, если учёт уже ведётся в 1С<span aria-hidden="true">→</span></a></li><li><a href="/otchety-1s-ili-servis/">Отчёты в 1С или сервис управленческой отчётности: в чём разница<span aria-hidden="true">→</span></a></li><li><a href="/upravlencheskaya-otchetnost-1s-belarus/">Управленческая отчётность для белорусских конфигураций 1С — Хьюман Систем, МиСофт, СВЭЙ<span aria-hidden="true">→</span></a></li><li><a href="/bezopasno-li-podklyuchat-1s/">Безопасно ли подключать 1С к облачному сервису: что уходит, что остаётся у вас<span aria-hidden="true">→</span></a></li></ul>
     </aside>
   </div>
 </section>
@@ -221,7 +222,7 @@ document.documentElement.classList.add('duo-js');
 document.querySelectorAll('[data-show]').forEach(function(f){f.querySelectorAll('.duo-tabs button').forEach(function(b){b.addEventListener('click',function(){f.dataset.show=b.dataset.v;f.querySelectorAll('.duo-tabs button').forEach(function(x){x.setAttribute('aria-pressed',x===b)})})})});
 </script>
 <script>
-(function(){if(!('IntersectionObserver in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+(function(){if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 document.documentElement.classList.add('js');
 var els=document.querySelectorAll('article h2,article p,article .facts li,article .tbl,article .shot,.band h2,.band p,.band .btn,.after h2,details,.more li');
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
